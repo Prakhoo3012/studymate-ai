@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Light blue brand scale. 600 is the darkest blue used behind white text
+     (≥ 4.5:1 contrast). */
+  --color-brand-50: #eff7ff;
+  --color-brand-100: #dcedfe;
+  --color-brand-200: #c0e0fd;
+  --color-brand-300: #93cbfb;
+  --color-brand-400: #5eaef7;
+  --color-brand-500: #3790f0;
+  --color-brand-600: #1d6fdc;
+  --color-brand-700: #1a5ac2;
+  --color-brand-800: #1b4a9c;
+  --color-brand-900: #1c407b;
+  --color-brand-950: #14284b;
+}
+
+/* Semantic tokens. Components use these (bg-canvas, text-ink, border-line…)
+   so light and dark themes need no per-component overrides. */
+:root {
+  --canvas: #f6faff;
+  --surface: #ffffff;
+  --subtle: #eef5fe;
+  --line: #d9e6f5;
+  --ink: #0f213f;
+  --muted: #5a6b86;
+  --accent: #1a5ac2;
+  --accent-soft: #e6f1fe;
+  --danger: #c2283b;
+  --danger-soft: #fdecee;
+  --success: #12805c;
+  --success-soft: #e7f6ef;
+  --warning: #9a5b00;
+  --warning-soft: #fff5e0;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #08111f;
+  --surface: #0e1a2e;
+  --subtle: #13233c;
+  --line: #1f3352;
+  --ink: #e5edfa;
+  --muted: #93a4c1;
+  --accent: #93cbfb;
+  --accent-soft: #132c4f;
+  --danger: #f58a98;
+  --danger-soft: #3a1520;
+  --success: #6fd3a8;
+  --success-soft: #0f2e24;
+  --warning: #f5c26b;
+  --warning-soft: #33250c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+/* Rendered Markdown (lessons, chat answers, questions). */
+.prose-study {
+  @apply text-[0.94rem] leading-relaxed text-ink;
+}
+.prose-study > * + * {
+  @apply mt-3;
+}
+.prose-study h1,
+.prose-study h2,
+.prose-study h3,
+.prose-study h4 {
+  @apply mt-5 font-semibold text-ink;
+}
+.prose-study h1 { @apply text-lg; }
+.prose-study h2 { @apply text-base; }
+.prose-study h3,
+.prose-study h4 { @apply text-[0.95rem]; }
+.prose-study ul { @apply list-disc space-y-1 pl-5; }
+.prose-study ol { @apply list-decimal space-y-1 pl-5; }
+.prose-study li > ul,
+.prose-study li > ol { @apply mt-1; }
+.prose-study a { @apply text-accent underline underline-offset-2; }
+.prose-study strong { @apply font-semibold; }
+.prose-study code { @apply rounded bg-subtle px-1 py-0.5 font-mono text-[0.85em]; }
+.prose-study pre { @apply overflow-x-auto rounded-lg bg-subtle p-3 text-sm; }
+.prose-study pre code { @apply bg-transparent p-0; }
+.prose-study blockquote { @apply border-l-2 border-brand-300 pl-3 text-muted; }
+.prose-study table { @apply block w-full overflow-x-auto border-collapse text-sm; }
+.prose-study th,
+.prose-study td { @apply border border-line px-2.5 py-1.5 text-left align-top; }
+.prose-study th { @apply bg-subtle font-semibold; }
+.prose-study .katex-display { @apply my-3 overflow-x-auto overflow-y-hidden py-1; }
+.prose-study hr { @apply my-4 border-line; }

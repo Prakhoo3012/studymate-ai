@@ -1,0 +1,29 @@
+{
+  "name": "studymate-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StudyMate AI — an AI personal teacher for your course material",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,worker,web -c blue,magenta,cyan \"npm run dev -w server\" \"npm run dev:worker -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:worker": "npm run dev:worker -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "start:worker": "npm run start:worker -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "overrides": {
+    "katex": "^0.19.4"
+  }
+}
