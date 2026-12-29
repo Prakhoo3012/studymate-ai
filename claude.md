@@ -1,1 +1,0 @@
-keep theme of the project as light blue and white
