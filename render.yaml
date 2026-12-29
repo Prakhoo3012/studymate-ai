@@ -1,0 +1,42 @@
+# Render Blueprint: one free web service that serves the React app and the API.
+# Render → New → Blueprint → pick this repository. Values marked `sync: false`
+# are asked for once in the dashboard and never stored in git.
+services:
+  - type: web
+    name: studymate-ai
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Skip the test database download during npm ci.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # CLIENT_ORIGIN defaults to this service's URL; set it only for a custom domain.
+      - key: STORAGE_DRIVER
+        value: gridfs
+      # Uploads live in MongoDB (free Atlas: 512 MB in total).
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: USER_STORAGE_QUOTA_MB
+        value: "100"
+      - key: QUEUE_DRIVER
+        value: inline
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.1-flash-lite

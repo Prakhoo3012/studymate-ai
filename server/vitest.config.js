@@ -16,7 +16,8 @@ export default defineConfig({
       BCRYPT_ROUNDS: '4',
       RATE_LIMIT_ENABLED: 'false',
       LOG_LEVEL: 'silent',
-      STORAGE_DRIVER: 'local',
+      // TEST_STORAGE_DRIVER=gridfs runs the whole suite against GridFS storage.
+      STORAGE_DRIVER: process.env.TEST_STORAGE_DRIVER ?? 'local',
       STORAGE_LOCAL_DIR: './.test-storage',
       MAX_UPLOAD_MB: '1',
       USER_STORAGE_QUOTA_MB: '3',

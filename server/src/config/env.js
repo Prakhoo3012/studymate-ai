@@ -18,9 +18,10 @@ const envSchema = z
     DNS_SERVERS: optionalString,
     JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters long'),
     SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(30).default(7),
+    // On Render, defaults to the service's own public URL (RENDER_EXTERNAL_URL).
     CLIENT_ORIGIN: z
-      .string()
-      .default('http://localhost:3000')
+      .preprocess(emptyAsUndefined, z.string().optional())
+      .transform((value) => value ?? process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:3000')
       .transform((value) =>
         value
           .split(',')
@@ -36,7 +37,7 @@ const envSchema = z
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 
     // ─── File storage ─────────────────────────────────────────────────────
-    STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
+    STORAGE_DRIVER: z.enum(['local', 's3', 'gridfs']).default('local'),
     STORAGE_LOCAL_DIR: z.string().default('./storage'),
     S3_ENDPOINT: z.preprocess(emptyAsUndefined, z.url().optional()),
     S3_REGION: z.string().default('auto'),

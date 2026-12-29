@@ -16,7 +16,7 @@ async function main() {
 
   void ensureVectorIndex();
   if (env.QUEUE_DRIVER === 'inline') {
-    logger.warn('No REDIS_URL: background jobs run inside the API process (fine for development).');
+    logger.info('Background jobs run inside the API process (no Redis); unfinished work is resumed on startup.');
     await recoverInterruptedWork().catch((err) => logger.error({ err }, 'Could not re-queue interrupted work'));
   }
 

@@ -1,10 +1,12 @@
 import { env } from '../../config/env.js';
+import { GridFSStorageDriver } from './GridFSStorageDriver.js';
 import { LocalStorageDriver } from './LocalStorageDriver.js';
 import { S3StorageDriver } from './S3StorageDriver.js';
 
 export * from './types.js';
 
 function createStorage() {
+  if (env.STORAGE_DRIVER === 'gridfs') return new GridFSStorageDriver();
   if (env.STORAGE_DRIVER === 's3') {
     // env validation guarantees these are present when the driver is s3.
     return new S3StorageDriver({
